@@ -6,9 +6,7 @@
 CREATE TABLE Utilisateurs (
     utilisateur_id SERIAL PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
-    mdp VARCHAR(255) NOT NULL,
-    CHECK (utilisateur_id IN (SELECT utilisateur_id FROM PersonnesPhysiques) OR
-        utilisateur_id IN (SELECT utilisateur_id FROM PersonnesMorales))
+    mdp VARCHAR(255) NOT NULL
 );
 
 /* Table des personnes physiques */
@@ -34,8 +32,8 @@ CREATE TABLE PersonnesMorales (
 /* Cette table contient les rôles que peuvent avoir les utilisateurs */
 CREATE TABLE RolesUtilisateurs (
     role_id SERIAL PRIMARY KEY,
-    description TEXT NOT NULL
-    /*TODO: Ajouter peut etre un nom de role*/
+    nom VARCHAR(50) NOT NULL UNIQUE,
+    descr TEXT NOT NULL UNIQUE
 );
 
 /* Table de liaison entre les utilisateurs et les rôles */
@@ -69,7 +67,7 @@ CREATE TABLE Productions (
 CREATE TABLE Films (
     film_id INT PRIMARY KEY,
     duree INT NOT NULL,
-    production_id INT REFERENCES Productions(production_id) ON DELETE CASCADE,
+    production_id INT NOT NULL REFERENCES Productions(production_id) ON DELETE CASCADE,
     CHECK (production_id NOT IN (SELECT production_id FROM Series))
 );
 
@@ -79,7 +77,7 @@ CREATE TABLE Series (
     serie_id INT PRIMARY KEY,
     nombre_saisons INT NOT NULL,
     nombre_episodes INT NOT NULL,
-    production_id INT REFERENCES Productions(production_id) ON DELETE CASCADE,
+    production_id INT NOT NULL REFERENCES Productions(production_id) ON DELETE CASCADE,
     CHECK (production_id NOT IN (SELECT production_id FROM Films))
 );
 
@@ -101,15 +99,15 @@ CREATE TABLE ProductionsActeurs (
 /* Cette table contient les genres de films et séries */
 CREATE TABLE Genres (
     genre_id SERIAL PRIMARY KEY,
-    nom VARCHAR(255) NOT NULL
+    nom VARCHAR(255) NOT NULL UNIQUE
 );
 
 /* Table des sous-genres */
 /* Cette table contient les sous-genres de films et séries */
 CREATE TABLE SousGenres (
     sous_genre_id SERIAL PRIMARY KEY,
-    nom VARCHAR(255) NOT NULL,
-    genre_id INT REFERENCES Genres(genre_id) ON DELETE CASCADE
+    nom VARCHAR(255) NOT NULL UNIQUE,
+    genre_id INT NOT NULL REFERENCES Genres(genre_id) ON DELETE CASCADE
 );
 
 /* Table de liaison entre les sous-genres et les productions (films et séries) */
@@ -157,7 +155,7 @@ CREATE TABLE Evenements (
     date_fin DATE NOT NULL,
     prix DECIMAL(10, 2) NOT NULL,
     nb_places INT NOT NULL,
-    lieu_id INT REFERENCES Lieux(lieu_id) ON DELETE CASCADE
+    lieu_id INT NOT NULL REFERENCES Lieux(lieu_id) ON DELETE CASCADE
 );
 
 /* Table des archives des événements */
@@ -172,7 +170,7 @@ CREATE TABLE ArchivesEvenements (
 /* Cette table contient les liens web qui seront associés aux événements archivés */
 CREATE TABLE LiensWeb (
     lien_id SERIAL PRIMARY KEY,
-    lien VARCHAR(255) NOT NULL
+    lien VARCHAR(255) NOT NULL UNIQUE
 );
 
 /* Table de liaison entre les événements archivés et les liens web */
@@ -198,14 +196,14 @@ CREATE TABLE Publications (
     titre VARCHAR(255) NOT NULL,
     contenu TEXT NOT NULL,
     date_publication DATE NOT NULL DEFAULT CURRENT_DATE,
-    auteur_id INT REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE
+    auteur_id INT NOT NULL REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE
     reponse_id INT REFERENCES Publications(publication_id) ON DELETE CASCADE
 );
 
 /* Cette table contient les informations sur les publications qui concernent des séries */
 CREATE TABLE PublicationsSeries (
     publication_id INT PRIMARY KEY REFERENCES Publications(publication_id),
-    serie_id INT REFERENCES Series(serie_id) ON DELETE CASCADE,
+    serie_id INT NOT NULL REFERENCES Series(serie_id) ON DELETE CASCADE,
     CHECK (publication_id NOT IN (SELECT publication_id FROM PublicationsFilms) AND
         publication_id NOT IN (SELECT publication_id FROM PublicationsEvenements))
 );
@@ -213,7 +211,7 @@ CREATE TABLE PublicationsSeries (
 /* Cette table contient les informations sur les publications qui concernent des films */
 CREATE TABLE PublicationsFilms (
     publication_id INT PRIMARY KEY REFERENCES Publications(publication_id),
-    film_id INT REFERENCES Films(film_id) ON DELETE CASCADE,
+    film_id INT NOT NULL REFERENCES Films(film_id) ON DELETE CASCADE,
     CHECK (publication_id NOT IN (SELECT publication_id FROM PublicationsSeries) AND
         publication_id NOT IN (SELECT publication_id FROM PublicationsEvenements))
 );
@@ -221,7 +219,7 @@ CREATE TABLE PublicationsFilms (
 /* Cette table contient les informations sur les publications qui concernent des événements */
 CREATE TABLE PublicationsEvenements (
     publication_id INT PRIMARY KEY REFERENCES Publications(publication_id),
-    evenement_id INT REFERENCES Evenements(evenement_id) ON DELETE CASCADE,
+    evenement_id INT NOT NULL REFERENCES Evenements(evenement_id) ON DELETE CASCADE,
     CHECK (publication_id NOT IN (SELECT publication_id FROM PublicationsFilms) AND
         publication_id NOT IN (SELECT publication_id FROM PublicationsSeries))
 );
@@ -277,11 +275,12 @@ CREATE TABLE InteretsEvenements (
     type_interet VARCHAR(50) CHECK (type_interet IN ('interesse', 'participe')),
     PRIMARY KEY (utilisateur_id, evenement_id)
 );
+
 /* Table des types de réactions */
 /* Cette table contient les types de réactions que peuvent avoir les utilisateurs */
 CREATE TABLE TypesReactions (
     type_id SERIAL PRIMARY KEY,
-    description VARCHAR(255) NOT NULL
+    nom VARCHAR(255) NOT NULL UNIQUE
 );
 
 /* Table des réactions */
@@ -289,7 +288,25 @@ CREATE TABLE TypesReactions (
 CREATE TABLE Reactions (
     type_id INT REFERENCES TypesReactions(type_id) ON DELETE CASCADE,
     publication_id INT REFERENCES Publications(publication_id) ON DELETE CASCADE,
-    utilisateur_id INT REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE,
+    utilisateur_id INT NREFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE,
     date_reaction DATE NOT NULL DEFAULT CURRENT_DATE,
     PRIMARY KEY (type_id, publication_id, utilisateur_id)
+);
+
+/* Table des consultations de publications */
+/* Cette table contient les consultations des publications par les utilisateurs ainsi que la date */
+CREATE TABLE Consultations (
+    consultation_id SERIAL PRIMARY KEY,
+    utilisateur_id INT NOT NULL REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE,
+    publication_id INT NOT NULL REFERENCES Publications(publication_id) ON DELETE CASCADE,
+    date_consultation DATE NOT NULL DEFAULT CURRENT_DATE
+);
+
+/* Table des recherches */
+/* Cette table contient les recherches de mots clés effectuées par les utilisateurs ainsi que la date */
+CREATE TABLE Recherches (
+    recherche_id SERIAL PRIMARY KEY,
+    utilisateur_id INT NOT NULL REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE,
+    mot_cle_id INT NOT NULL REFERENCES MotsCles(mot_cle_id) ON DELETE CASCADE,
+    date_recherche DATE NOT NULL DEFAULT CURRENT_DATE
 );
