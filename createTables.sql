@@ -162,8 +162,7 @@ CREATE TABLE Evenements (
 /* Cette table contient les informations sur les événements archivés */
 CREATE TABLE ArchivesEvenements (
     evenement_id INT PRIMARY KEY REFERENCES Evenements(evenement_id) ON DELETE CASCADE,
-    nb_participants INT NOT NULL,
-    UNIQUE (evenement_id) /* Pour qu'un événement ne soit archivé qu'une seule fois */
+    nb_participants INT NOT NULL
 );
 
 /* Table des liens web */
@@ -196,7 +195,7 @@ CREATE TABLE Publications (
     titre VARCHAR(255) NOT NULL,
     contenu TEXT NOT NULL,
     date_publication DATE NOT NULL DEFAULT CURRENT_DATE,
-    auteur_id INT NOT NULL REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE
+    auteur_id INT NOT NULL REFERENCES Utilisateurs(utilisateur_id) ON DELETE CASCADE,
     reponse_id INT REFERENCES Publications(publication_id) ON DELETE CASCADE
 );
 
