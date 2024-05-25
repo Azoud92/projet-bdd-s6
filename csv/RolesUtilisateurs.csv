@@ -1,0 +1,8 @@
+role_id,nom,descr
+1,Administrateur,Administrateur du forum
+2,Modérateur,Modérateur des discussions
+3,Utilisateur Standard,Utilisateur avec des droits standard
+4,Critique de Film,Utilisateur qui critique des films
+5,Organisateur d'Événements,Utilisateur qui organise des événements
+6,Rédacteur,Utilisateur qui écrit des articles
+7,Abonné Premium,Utilisateur avec abonnement premium

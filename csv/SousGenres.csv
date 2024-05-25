@@ -1,0 +1,33 @@
+sous_genre_id,nom,genre_id
+1,Arts martiaux,1
+2,Super-héros,1
+3,Espionnage,1
+4,Biopic,2
+5,Mélodrame,2
+6,Drame judiciaire,2
+7,Satire,3
+8,Comédie romantique,3
+9,Comédie noire,3
+10,Cyberpunk,4
+11,Space Opera,4
+12,Dystopie,4
+13,Slasher,5
+14,Horreur psychologique,5
+15,Horreur surnaturelle,5
+16,Aventure historique,6
+17,Épopée,6
+18,Quête,6
+19,Fantasy urbaine,7
+20,Épopée fantastique,7
+21,Conte de fées,7
+22,Romance historique,8
+23,Drame romantique,8
+24,Thriller psychologique,9
+25,Thriller d'espionnage,9
+26,Thriller policier,9
+27,Nature,10
+28,Histoire,10
+29,Biographique,10
+30,Animation 2D,11
+31,Animation 3D,11
+32,Stop motion,11
