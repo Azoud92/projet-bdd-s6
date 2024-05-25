@@ -1,0 +1,61 @@
+evenement_id,nom,date_debut,date_fin,prix,nb_places,lieu_id
+1,Avant-première de "Le Mystère de Paris",2024-06-10,2024-06-10,12.50,200,1
+2,Festival du Film Fantastique,2025-07-01,2025-07-05,50.00,500,2
+3,Projection spéciale de "La Nuit des Étoiles",2024-08-15,2024-08-15,15.00,150,3
+4,Marathon Cinéma d'Action,2023-09-10,2023-09-11,20.00,300,4
+5,Rétrospective François Truffaut,2024-10-01,2024-10-10,30.00,100,5
+6,Avant-première de "L'ombre du Passé",2025-06-20,2025-06-20,13.00,180,6
+7,Festival du Film d'Animation,2024-07-15,2024-07-20,45.00,400,7
+8,Projection spéciale de "Les Lumières de la Ville",2024-08-25,2024-08-25,10.00,120,8
+9,Marathon Cinéma de Science-fiction,2025-09-20,2025-09-21,18.00,250,9
+10,Rétrospective Jean-Luc Godard,2023-10-15,2023-10-25,35.00,90,10
+11,Avant-première de "L'Aventure Inattendue",2024-06-30,2024-06-30,14.00,210,11
+12,Festival du Film Européen,2024-07-25,2024-07-30,55.00,450,12
+13,Projection spéciale de "Le Chant du Loup",2025-08-30,2025-08-30,12.00,160,13
+14,Marathon Cinéma Comédie,2023-09-25,2023-09-26,22.00,280,14
+15,Rétrospective Agnès Varda,2024-11-01,2024-11-10,25.00,110,15
+16,Avant-première de "Les Secrets de la Forêt",2025-07-05,2025-07-05,16.00,230,16
+17,Festival du Film Documentaire,2024-08-01,2024-08-05,48.00,420,17
+18,Projection spéciale de "L'Empire des Sens",2025-09-05,2025-09-05,15.50,170,18
+19,Marathon Cinéma Thriller,2023-10-05,2023-10-06,20.50,290,19
+20,Rétrospective Claude Chabrol,2025-11-15,2025-11-25,28.00,100,20
+21,Avant-première de "La Prophétie des Ombres",2024-07-10,2024-07-10,17.00,240,21
+22,Festival du Film Américain,2024-08-10,2024-08-15,60.00,480,22
+23,Projection spéciale de "La Montagne Magique",2025-09-10,2025-09-10,14.50,180,23
+24,Marathon Cinéma Drame,2023-10-15,2023-10-16,19.50,310,24
+25,Rétrospective Éric Rohmer,2024-11-25,2024-12-05,30.00,120,25
+26,Avant-première de "Le Souffle des Dieux",2024-07-15,2024-07-15,18.00,260,26
+27,Festival du Film Asiatique,2025-08-20,2025-08-25,52.00,430,27
+28,Projection spéciale de "Le Dernier Métro",2024-09-15,2024-09-15,11.50,190,28
+29,Marathon Cinéma Romance,2023-10-20,2023-10-21,21.50,320,29
+30,Rétrospective Jacques Demy,2024-12-01,2024-12-10,33.00,130,30
+31,Avant-première de "Les Échos du Passé",2025-07-20,2025-07-20,19.00,270,31
+32,Festival du Film Africain,2024-08-25,2024-08-30,57.00,460,32
+33,Projection spéciale de "La Haine",2023-09-20,2023-09-20,13.50,200,33
+34,Marathon Cinéma Horreur,2025-10-25,2025-10-26,23.50,330,34
+35,Rétrospective Louis Malle,2024-12-10,2024-12-20,35.00,140,35
+36,Avant-première de "L'Éveil des Titans",2024-07-25,2024-07-25,20.00,280,36
+37,Festival du Film Latino-Américain,2025-09-01,2025-09-05,54.00,440,37
+38,Projection spéciale de "Les Enfants du Paradis",2024-09-25,2024-09-25,12.50,210,38
+39,Marathon Cinéma Policier,2023-11-01,2023-11-02,22.50,340,39
+40,Rétrospective Alain Resnais,2024-12-15,2024-12-25,37.00,150,40
+41,Avant-première de "Le Règne des Ombres",2025-08-01,2025-08-01,21.00,290,41
+42,Festival du Film Australien,2024-09-10,2024-09-15,59.00,470,42
+43,Projection spéciale de "Un Prophète",2023-10-01,2023-10-01,14.00,220,43
+44,Marathon Cinéma Fantastique,2025-11-05,2025-11-06,24.00,350,44
+45,Rétrospective Jean-Pierre Melville,2024-12-20,2024-12-30,39.00,160,45
+46,Avant-première de "L'Odyssée du Temps",2024-08-05,2024-08-05,22.00,300,46
+47,Festival du Film Indien,2025-09-20,2025-09-25,58.00,450,47
+48,Projection spéciale de "Les Quatre Cents Coups",2023-10-05,2023-10-05,13.00,230,48
+49,Marathon Cinéma Western,2024-11-10,2024-11-11,25.00,360,49
+50,Rétrospective Marcel Carné,2024-12-25,2025-01-05,41.00,170,50
+51,Avant-première de "Les Légendes du Ciel",2025-08-10,2025-08-10,23.00,310,51
+52,Festival du Film Italien,2024-09-25,2024-09-30,53.00,480,52
+53,Projection spéciale de "Le Salaire de la Peur",2024-10-10,2024-10-10,15.00,240,53
+54,Marathon Cinéma d'Aventure,2023-11-15,2023-11-16,26.00,370,54
+55,Rétrospective Claude Lelouch,2024-01-01,2024-01-10,43.00,180,55
+56,Avant-première de "La Révélation des Étoiles",2025-08-15,2025-08-15,24.00,320,56
+57,Festival du Film Russe,2024-10-01,2024-10-05,62.00,490,57
+58,Projection spéciale de "Le Grand Bleu",2023-10-15,2023-10-15,14.50,250,58
+59,Marathon Cinéma d'Histoire,2024-11-20,2024-11-21,27.00,380,59
+60,Rétrospective Henri-Georges Clouzot,2024-01-05,2024-01-15,35.00,140,60

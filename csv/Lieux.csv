@@ -1,0 +1,101 @@
+lieu_id,adresse_ligne1,adresse_ligne2,cp,ville,pays
+1,4 Avenue de l'Opéra,,75001,Paris,France
+2,32 Rue des Boulets,Apt. 1B,75011,Paris,France
+3,15 Rue de la Paix,,75002,Paris,France
+4,10 Boulevard de Clichy,Esc. 3,75018,Paris,France
+5,7 Rue de Rivoli,,75004,Paris,France
+6,22 Rue de la Huchette,Bât. B,75005,Paris,France
+7,50 Avenue Victor Hugo,,75016,Paris,France
+8,8 Rue de Belleville,Etage 2,75020,Paris,France
+9,5 Boulevard Saint-Germain,,75006,Paris,France
+10,60 Rue de Rennes,,75006,Paris,France
+11,12 Rue Oberkampf,Apt. 5,75011,Paris,France
+12,9 Rue de la Pompe,,75016,Paris,France
+13,45 Rue de Passy,,75016,Paris,France
+14,1 Place de la Bastille,,75004,Paris,France
+15,6 Avenue Marceau,,75008,Paris,France
+16,14 Rue du Faubourg Saint-Honoré,,75008,Paris,France
+17,19 Rue du Faubourg Montmartre,,75009,Paris,France
+18,48 Rue de la Chaussée d'Antin,,75009,Paris,France
+19,21 Boulevard de Strasbourg,,75010,Paris,France
+20,53 Rue Lafayette,,75009,Paris,France
+21,17 Rue Saint-Denis,,75001,Paris,France
+22,34 Rue de la République,,75011,Paris,France
+23,2 Rue de la Glacière,Apt. 3A,75013,Paris,France
+24,39 Avenue de la Grande Armée,,75017,Paris,France
+25,1 Place Charles de Gaulle,Etage 3,75008,Paris,France
+26,55 Rue du Faubourg Saint-Antoine,,75011,Paris,France
+27,9 Rue de l'Abbé Grégoire,,75006,Paris,France
+28,30 Rue Vaneau,,75007,Paris,France
+29,13 Avenue de la Motte-Picquet,,75007,Paris,France
+30,18 Rue de Grenelle,,75007,Paris,France
+31,3 Place de la Concorde,Suite 2,75008,Paris,France
+32,28 Avenue des Champs-Élysées,,75008,Paris,France
+33,11 Rue de la Boétie,,75008,Paris,France
+34,25 Boulevard Haussmann,,75009,Paris,France
+35,49 Rue Caumartin,Apt. 4,75009,Paris,France
+36,7 Rue Taitbout,,75009,Paris,France
+37,36 Rue de Châteaudun,,75009,Paris,France
+38,27 Rue de la Victoire,,75009,Paris,France
+39,41 Rue d'Amsterdam,,75008,Paris,France
+40,54 Rue Saint-Lazare,,75009,Paris,France
+41,16 Rue de Rome,Apt. 5,75008,Paris,France
+42,3 Rue Tronchet,,75008,Paris,France
+43,12 Boulevard des Capucines,,75009,Paris,France
+44,29 Rue Louis Le Grand,,75002,Paris,France
+45,23 Rue de Richelieu,,75001,Paris,France
+46,5 Rue des Petits Champs,,75001,Paris,France
+47,15 Rue Saint-Honoré,,75001,Paris,France
+48,22 Rue des Pyramides,,75001,Paris,France
+49,6 Place Vendôme,Suite 4,75001,Paris,France
+50,3 Rue de Castiglione,,75001,Paris,France
+51,48 Rue de la Chapelle,,75018,Paris,France
+52,27 Avenue de Saint-Ouen,,75018,Paris,France
+53,33 Rue du Faubourg Saint-Honoré,,75008,Paris,France
+54,37 Rue de Ponthieu,,75008,Paris,France
+55,5 Rue de Tilsitt,,75008,Paris,France
+56,42 Rue des Rosiers,,75004,Paris,France
+57,38 Rue des Archives,Apt. 2B,75004,Paris,France
+58,44 Rue Vieille du Temple,Etage 3,75004,Paris,France
+59,26 Rue des Francs Bourgeois,,75004,Paris,France
+60,11 Rue de Sévigné,,75004,Paris,France
+61,18 Rue Pavée,,75004,Paris,France
+62,15 Rue de Turenne,,75004,Paris,France
+63,2 Rue du Parc Royal,,75003,Paris,France
+64,20 Rue de Béarn,Apt. 1,75003,Paris,France
+65,9 Rue de Thorigny,,75003,Paris,France
+66,12 Rue de la Perle,,75003,Paris,France
+67,29 Rue de Bretagne,,75003,Paris,France
+68,6 Rue des Coutures Saint-Gervais,,75003,Paris,France
+69,21 Rue des Blancs Manteaux,,75004,Paris,France
+70,4 Rue de Rivoli,,75001,Paris,France
+71,1234 Main Street,Apt. 1,12345,Springfield,United States
+72,5678 Elm Street,Suite 200,67890,Shelbyville,United States
+73,9 Maple Avenue,Suite 100,54321,Centerville,United States
+74,42 Oak Street,Floor 3,98765,Greendale,United States
+75,101 Pine Street,Apt. 2B,87654,Clinton,United States
+76,55 Birch Lane,Building A,12345,Laketown,United States
+77,78 Cedar Road,,54321,Mapleton,United States
+78,22 Walnut Avenue,,67890,Riverside,United States
+79,7 Spruce Street,Floor 3,98765,Bricktown,United States
+80,19 Ash Street,,87654,Fairview,United States
+81,123 Avenida de la Constitución,,28014,Madrid,Spain
+82,456 Calle de Alcalá,Apt. 4,28010,Madrid,Spain
+83,789 Paseo de la Castellana,,28020,Madrid,Spain
+84,10 Plaza Mayor,Suite 2B,28012,Madrid,Spain
+85,32 Calle de Atocha,,28012,Madrid,Spain
+86,54 Gran Vía,,28013,Madrid,Spain
+87,76 Calle de Serrano,Floor 5,28006,Madrid,Spain
+88,98 Calle de Goya,,28001,Madrid,Spain
+89,21 Calle de Velázquez,Suite 3A,28006,Madrid,Spain
+90,43 Calle de Juan Bravo,,28006,Madrid,Spain
+91,12 Kurfürstendamm,,10719,Berlin,Germany
+92,34 Unter den Linden,Suite 5,10117,Berlin,Germany
+93,56 Alexanderplatz,Apt. 3,10178,Berlin,Germany
+94,78 Friedrichstraße,Building B,10117,Berlin,Germany
+95,90 Potsdamer Platz,,10785,Berlin,Germany
+96,11 Karl-Marx-Straße,,12043,Berlin,Germany
+97,23 Leipziger Straße,,10117,Berlin,Germany
+98,45 Frankfurter Allee,Suite 2,10247,Berlin,Germany
+99,67 Kantstraße,,10623,Berlin,Germany
+100,89 Sonnenallee,Apt. 4B,12045,Berlin,Germany

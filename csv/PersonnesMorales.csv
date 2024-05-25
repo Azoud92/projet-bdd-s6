@@ -1,0 +1,51 @@
+utilisateur_id,nom_juridique,type_utilisateur
+51,Cinéma Cannes,Cinéma
+52,Maison de Production,Maison de production
+53,Groupe de Théâtre,Théâtre
+54,Studios Universels,Studio
+55,Warner Bros,Cinéma
+56,Paramount Pictures,Maison de production
+57,20ème Siècle Fox,Théâtre
+58,Studios Marvel,Studio
+59,Studios d'Animation Pixar,Cinéma
+60,Films Lionsgate,Maison de production
+61,Pictures Columbia,Théâtre
+62,Nouveau Cinéma de Ligne,Studio
+63,Studios MGM,Cinéma
+64,Pictures DreamWorks,Maison de production
+65,Pictures Légendaires,Théâtre
+66,Studio Ghibli,Studio
+67,A24,Cinéma
+68,Cinéma Cannes,Maison de production
+69,Maison de Production,Théâtre
+70,Groupe de Théâtre,Studio
+71,Studios Universels,Cinéma
+72,Warner Bros,Maison de production
+73,Paramount Pictures,Théâtre
+74,20ème Siècle Fox,Studio
+75,Studios Marvel,Cinéma
+76,Studios d'Animation Pixar,Maison de production
+77,Films Lionsgate,Théâtre
+78,Pictures Columbia,Studio
+79,Nouveau Cinéma de Ligne,Cinéma
+80,Studios MGM,Maison de production
+81,Pictures DreamWorks,Théâtre
+82,Pictures Légendaires,Studio
+83,Studio Ghibli,Cinéma
+84,A24,Maison de production
+85,Cinéma Cannes,Théâtre
+86,Maison de Production,Studio
+87,Groupe de Théâtre,Cinéma
+88,Studios Universels,Maison de production
+89,Warner Bros,Théâtre
+90,Paramount Pictures,Studio
+91,20ème Siècle Fox,Cinéma
+92,Studios Marvel,Maison de production
+93,Studios d'Animation Pixar,Théâtre
+94,Films Lionsgate,Studio
+95,Pictures Columbia,Cinéma
+96,Nouveau Cinéma de Ligne,Maison de production
+97,Studios MGM,Théâtre
+98,Pictures DreamWorks,Studio
+99,Pictures Légendaires,Cinéma
+100,Studio Ghibli,Maison de production
