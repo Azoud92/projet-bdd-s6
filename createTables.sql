@@ -338,3 +338,4 @@ CREATE TABLE Recherches (
     mot_cle_id INT NOT NULL REFERENCES MotsCles(mot_cle_id) ON DELETE CASCADE,
     date_recherche DATE NOT NULL DEFAULT CURRENT_DATE
 );
+
