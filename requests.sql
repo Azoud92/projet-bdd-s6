@@ -34,20 +34,19 @@ FROM SuivisUtilisateurs u1
 JOIN SuivisUtilisateurs u2 ON u1.utilisateur_id = u2.utilisateur_suivi_id AND u2.utilisateur_id = u1.utilisateur_suivi_id AND u1.utilisateur_id < u2.utilisateur_id
 ORDER BY u1.utilisateur_id, u2.utilisateur_id;
 
-\! echo Quels sont les événements passés auxquels ont participé des personnes physiques et un de leurs amis ? avec chaque paire d''amis listée une seule fois par événement
+\! echo Quels sont les événements auxquels ont participé des personnes physiques et un de leurs amis ? avec chaque paire d''amis listée une seule fois par événement
 /* Une auto jointure : */
 SELECT DISTINCT e.nom AS Evenement, pp1.nom AS Utilisateur, pp2.nom AS Ami
 FROM Evenements e
 JOIN InteretsEvenements ie1 ON e.evenement_id = ie1.evenement_id
 JOIN InteretsEvenements ie2 ON e.evenement_id = ie2.evenement_id
-JOIN SuivisUtilisateurs su ON ie1.utilisateur_id = su.utilisateur_id
+JOIN SuivisUtilisateurs su1 ON ie1.utilisateur_id = su1.utilisateur_id AND ie2.utilisateur_id = su1.utilisateur_suivi_id
+JOIN SuivisUtilisateurs su2 ON ie2.utilisateur_id = su2.utilisateur_id AND ie1.utilisateur_id = su2.utilisateur_suivi_id
 JOIN PersonnesPhysiques pp1 ON ie1.utilisateur_id = pp1.utilisateur_id
-JOIN PersonnesPhysiques pp2 ON su.utilisateur_suivi_id = pp2.utilisateur_id
-WHERE e.date_fin < CURRENT_DATE
+JOIN PersonnesPhysiques pp2 ON su1.utilisateur_suivi_id = pp2.utilisateur_id
 AND ie1.type_interet = 'participe'
 AND ie2.type_interet = 'participe'
 AND ie1.utilisateur_id != ie2.utilisateur_id
-AND ie2.utilisateur_id = su.utilisateur_suivi_id
 AND pp1.utilisateur_id < pp2.utilisateur_id;
 
 \! echo Quels sont les utilisateurs ayant publié plus de publications que la moyenne ?
@@ -226,7 +225,7 @@ FROM Publications P1
 LEFT JOIN Publications P2 ON P1.publication_id = P2.reponse_id
 WHERE P2.reponse_id IS NULL;
 
-\! echo Requête 2 : avec de l''agrégation
+\! echo Requête 2 :
 SELECT P1.publication_id, P1.titre, P1.contenu
 FROM Publications P1
 WHERE P1.publication_id NOT IN (
@@ -311,7 +310,7 @@ GROUP BY u.utilisateur_id, u.email
 ORDER BY (COUNT(DISTINCT p.publication_id) + COUNT(DISTINCT r.type_id)) DESC, COUNT(DISTINCT p.publication_id) DESC, COUNT(DISTINCT r.type_id) DESC
 LIMIT 10;
 
-/! echo Quels sont les films qui ont été projetés lors d''événements ayant eu un nombre de participants supérieur à la moyenne ?
+\! echo Quels sont les films qui ont été projetés lors d''événements ayant eu un nombre de participants supérieur à la moyenne ?
 WITH MoyenneParticipants AS (
     SELECT AVG(ae.nb_participants) AS moyenne
     FROM ArchivesEvenements ae
