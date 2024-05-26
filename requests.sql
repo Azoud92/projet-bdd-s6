@@ -217,18 +217,31 @@ JOIN SousGenres sg ON sgp.sous_genre_id = sg.sous_genre_id
 GROUP BY a.nom, a.acteur_id
 HAVING COUNT(DISTINCT sg.genre_id) = (SELECT COUNT(*) FROM Genres);
 
+\! echo Quels sont les publications qui n''ont pas de réponse ?
+/* Deux requêtes qui renverraient le même résultat si vos tables de contenaient pas de nulls, mais
+qui renvoient des résultats différents ici : */
+\! echo Requête 1 :
+SELECT P1.publication_id, P1.titre, P1.contenu
+FROM Publications P1
+LEFT JOIN Publications P2 ON P1.publication_id = P2.reponse_id
+WHERE P2.reponse_id IS NULL;
 
-/* TODO :
+\! echo Requête 2 : avec de l''agrégation
+SELECT P1.publication_id, P1.titre, P1.contenu
+FROM Publications P1
+WHERE P1.publication_id NOT IN (
+    SELECT P2.reponse_id
+    FROM Publications P2
+);
 
-- deux requêtes équivalentes exprimant une condition de totalité, l’une avec des sous requêtes corré-
-lées et l’autre avec de l’agrégation
-
-- deux requêtes qui renverraient le même résultat si vos tables de contenaient pas de nulls, mais
-qui renvoient des résultats différents ici (vos données devront donc contenir quelques nulls), vous
-proposerez également de petites modifications de vos requêtes (dans l’esprit de ce qui a été présenté
-en cours) afin qu’elles retournent le même résultat
-
-*/
+\! echo Requête 3 : Correction de la requête 2 pour qu’elle retourne le même résultat que la 1
+SELECT P1.publication_id, P1.titre, P1.contenu
+FROM Publications P1
+WHERE NOT EXISTS (
+    SELECT *
+    FROM Publications P2
+    WHERE P2.reponse_id = P1.publication_id
+);
 
 \! echo Quel est le prochain jour sans événement d''un lieu donné sur l''année ?
 /* Une requête récursive : */
@@ -288,3 +301,29 @@ SELECT Production, Annee, NombreDePublications, Classement
 FROM ProductionRanks
 WHERE Classement <= 5
 ORDER BY Annee, Classement;
+
+\! echo Quels sont les 10 utilisateurs les plus actifs en termes de publications et de réactions ?
+SELECT u.utilisateur_id, u.email, COUNT(DISTINCT p.publication_id) AS nombre_publications, COUNT(DISTINCT r.type_id) AS nombre_reactions
+FROM Utilisateurs u
+LEFT JOIN Publications p ON u.utilisateur_id = p.auteur_id
+LEFT JOIN Reactions r ON u.utilisateur_id = r.utilisateur_id
+GROUP BY u.utilisateur_id, u.email
+ORDER BY (COUNT(DISTINCT p.publication_id) + COUNT(DISTINCT r.type_id)) DESC, COUNT(DISTINCT p.publication_id) DESC, COUNT(DISTINCT r.type_id) DESC
+LIMIT 10;
+
+/! echo Quels sont les films qui ont été projetés lors d''événements ayant eu un nombre de participants supérieur à la moyenne ?
+WITH MoyenneParticipants AS (
+    SELECT AVG(ae.nb_participants) AS moyenne
+    FROM ArchivesEvenements ae
+),
+EvenementsPopulaires AS (
+    SELECT e.evenement_id
+    FROM Evenements e
+    JOIN ArchivesEvenements ae ON e.evenement_id = ae.evenement_id
+    WHERE ae.nb_participants > (SELECT moyenne FROM MoyenneParticipants)
+)
+SELECT p.titre
+FROM Productions p
+JOIN Films f ON p.production_id = f.production_id
+JOIN ProgrammeEvenements pe ON f.production_id = pe.film_id
+JOIN EvenementsPopulaires ep ON pe.evenement_id = ep.evenement_id;
