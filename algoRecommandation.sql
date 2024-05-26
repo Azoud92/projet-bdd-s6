@@ -149,11 +149,11 @@ GROUP BY st.user1, p.publication_id, p.titre, st.total_similarity, recommendatio
 ORDER BY st.user1, recommendation_score DESC;
 
 -- Requête préparée pour obtenir les 5 publications recommandées pour un utilisateur avec les plus grands scores (positifs uniquement)
-PREPARE Recommended_Publications_User(INT) AS
+PREPARE Recommended_Publications_User(INT, INT) AS
 SELECT * FROM Recommended_Publications
 WHERE utilisateur_id = $1 AND recommendation_score > 0
 ORDER BY recommendation_score DESC
-LIMIT 5;
+LIMIT $2;
 
 
 ----- Recommandation Films :
@@ -240,11 +240,11 @@ GROUP BY st.user1, f.film_id, p.titre, st.total_similarity, recommendation_score
 ORDER BY st.user1, recommendation_score DESC;
 
 -- Requête préparée pour obtenir les 5 films recommandées pour un utilisateur avec les plus grands scores (positifs uniquement)
-PREPARE Recommended_Films_User(INT) AS
+PREPARE Recommended_Films_User(INT, INT) AS
 SELECT * FROM Recommended_Films
 WHERE utilisateur_id = $1 AND recommendation_score > 0
 ORDER BY recommendation_score DESC
-LIMIT 5;
+LIMIT $2;
 
 
 
@@ -304,11 +304,11 @@ GROUP BY st.user1, s.serie_id, p.titre, st.total_similarity, recommendation_scor
 ORDER BY st.user1, recommendation_score DESC;
 
 -- Requête préparée pour obtenir les 5 séries recommandées pour un utilisateur avec les plus grands scores (positifs uniquement)
-PREPARE Recommended_Series_User(INT) AS
+PREPARE Recommended_Series_User(INT, INT) AS
 SELECT * FROM Recommended_Series
 WHERE utilisateur_id = $1 AND recommendation_score > 0
 ORDER BY recommendation_score DESC
-LIMIT 5;
+LIMIT $2;
 
 
 
@@ -365,8 +365,8 @@ GROUP BY st.user1, e.evenement_id, e.nom, st.total_similarity, recommendation_sc
 ORDER BY st.user1, recommendation_score DESC;
 
 -- Requête préparée pour obtenir les 5 évenements recommandées pour un utilisateur avec les plus grands scores (positifs uniquement)
-PREPARE Recommended_Events_User(INT) AS
+PREPARE Recommended_Events_User(INT, INT) AS
 SELECT * FROM Recommended_Events
 WHERE utilisateur_id = $1 AND recommendation_score > 0
 ORDER BY recommendation_score DESC
-LIMIT 5;
+LIMIT $2;
