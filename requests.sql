@@ -180,7 +180,7 @@ LEFT JOIN UtilisateurRoles ur ON u.utilisateur_id = ur.utilisateur_id
 LEFT JOIN RolesUtilisateurs r ON ur.role_id = r.role_id
 ORDER BY u.utilisateur_id;
 
-\! echo Quels séries n''ont pas encore fait l''objet d''une publication ?
+\! echo Quelles séries n''ont pas encore fait l''objet d''une publication ?
 /* Une jointure externe : */
 SELECT p.titre AS Serie
 FROM Series s
@@ -216,7 +216,7 @@ JOIN SousGenres sg ON sgp.sous_genre_id = sg.sous_genre_id
 GROUP BY a.nom, a.acteur_id
 HAVING COUNT(DISTINCT sg.genre_id) = (SELECT COUNT(*) FROM Genres);
 
-\! echo Quels sont les publications qui n''ont pas de réponse ?
+\! echo Quelles sont les publications qui n''ont pas de réponse ?
 /* Deux requêtes qui renverraient le même résultat si vos tables de contenaient pas de nulls, mais
 qui renvoient des résultats différents ici : */
 \! echo Requête 1 :
@@ -233,7 +233,7 @@ WHERE P1.publication_id NOT IN (
     FROM Publications P2
 );
 
-\! echo Requête 3 : Correction de la requête 2 pour qu’elle retourne le même résultat que la 1
+\! echo Requête 3 : Correction de la requête 2 pour qu''elle retourne le même résultat que la 1
 SELECT P1.publication_id, P1.titre, P1.contenu
 FROM Publications P1
 WHERE NOT EXISTS (
