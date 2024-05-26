@@ -1,3 +1,6 @@
+DROP DATABASE IF EXISTS cinenet;
+CREATE DATABASE cinenet;
+
 \c cinenet
 
 DROP TABLE IF EXISTS Utilisateurs CASCADE;
