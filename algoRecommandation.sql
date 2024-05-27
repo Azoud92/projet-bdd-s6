@@ -25,7 +25,7 @@ DROP VIEW IF EXISTS Interested_Events CASCADE;
 DROP VIEW IF EXISTS Recommended_Events CASCADE;
 
 
------ Début de l'algorithme de recommendation -----
+----- Début de l'algorithme de recommandation -----
 
 -- On cherche les utilisateurs avec des intérêts similaires (par rapport aux mêmes réactions/consultations de publications, aux memês intérets/participations aux évenements et à leurs relations de suivi)
 
