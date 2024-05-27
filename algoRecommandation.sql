@@ -360,7 +360,7 @@ LEFT JOIN Interested_Events ie ON st.user2 = ie.utilisateur_id AND re.evenement_
 JOIN Evenements e ON re.evenement_id = e.evenement_id
 LEFT JOIN InteretsEvenements ie2 ON st.user1 = ie2.utilisateur_id AND e.evenement_id = ie2.evenement_id
 WHERE st.total_similarity > 0 AND ie2.evenement_id IS NULL
-    AND NOT EXISTS (SELECT * FROM ArchivesEvenements ae WHERE ae.evenement_id = e.evenement_id)
+    AND e.date_fin > CURRENT_DATE -- On ne recommande que les évenements qui ne sont pas encore passés
 GROUP BY st.user1, e.evenement_id, e.nom, st.total_similarity, recommendation_score
 ORDER BY st.user1, recommendation_score DESC;
 

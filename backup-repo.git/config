@@ -1,0 +1,9 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = true
+	ignorecase = true
+[remote "origin"]
+	url = https://moule.informatique.univ-paris-diderot.fr/team92/projet-bdd-2024.git
+	fetch = +refs/*:refs/*
+	mirror = true
