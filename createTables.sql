@@ -107,7 +107,8 @@ CREATE TABLE Productions (
 CREATE TABLE Films (
     film_id INT PRIMARY KEY,
     duree INT NOT NULL,
-    production_id INT NOT NULL REFERENCES Productions(production_id) ON DELETE CASCADE
+    production_id INT NOT NULL REFERENCES Productions(production_id) ON DELETE CASCADE,
+    CHECK (duree > 0)
 );
 
 /* Table des séries */
