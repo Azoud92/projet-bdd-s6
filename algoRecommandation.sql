@@ -23,6 +23,7 @@ DROP VIEW IF EXISTS Reactions_Events CASCADE;
 DROP VIEW IF EXISTS Consulted_Publications_Events CASCADE;
 DROP VIEW IF EXISTS Interested_Events CASCADE;
 DROP VIEW IF EXISTS Recommended_Events CASCADE;
+DROP VIEW IF EXISTS Interests_Follow CASCADE;
 
 
 ----- Début de l'algorithme de recommandation -----
